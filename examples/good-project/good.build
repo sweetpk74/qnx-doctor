@@ -1,0 +1,27 @@
+# A clean QNX 8.0 boot image buildfile for x86_64 (QEMU target).
+# Based on the QNX "Making an OS Image" examples in the SDP 8.0 docs.
+# qnx-doctor should report no errors or warnings for this file
+# (only the BF021 size note if the referenced files are large).
+
+[virtual=x86_64,elf +compress] .bootstrap = {
+    startup-x86 -v
+    PATH=:/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto -v
+}
+
+[+script] .script = {
+    display_msg Welcome to QNX 8.0
+    procmgr_symlink ../../proc/boot/libc.so.4 /usr/lib/ldqnx.so.2
+    devc-con -n4 &
+    waitfor /dev/con1
+    reopen /dev/con1
+    sh &
+}
+
+[type=link] /tmp=/dev/shmem
+[type=link] /dev/console=/dev/con1
+libc.so.4
+[data=copy]
+devc-con
+ksh
+ls
+cat
