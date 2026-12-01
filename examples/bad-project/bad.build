@@ -1,0 +1,55 @@
+# A buildfile full of deliberate mistakes.
+# Each line is designed to trip exactly one qnx-doctor rule.
+# (Used by the test suite and the demo.)
+
+# BF015 unknown CPU + BF010 no procnto + BF022 no +compress
+[virtual=armv9,elf] .bootstrap = {
+    startup-x86 -v
+}
+
+# BF001 two bracket groups
+[uid=0] [gid=0] badperms
+
+# BF003 spaces around '='
+[gid = 0] badgid
+
+# BF005 uid not numeric
+[uid=root] baduid
+
+# BF006 perms not a valid spec
+[perms=999] badperms2
+
+# BF007 duplicate attribute in one group
+[uid=0 uid=1] dupattr
+
+# BF008 type=link without a mapping
+[type=link] /dev/console
+
+# BF018 unknown type value
+[type=weird] /dev/x=/dev/y
+
+# BF016 unknown data value
+[data=banana] somefile
+
+# BF002 unknown attribute
+[frobnicate=1] somefile2
+
+# BF020 search directory does not exist
+[search=/nonexistent/dir/xyz] somefile3
+
+# BF019 host file does not exist
+myapp=/home/nobody/missing/myapp
+
+# BF017 duplicate target (ls listed twice)
+ls
+ls
+
+# BF014 comment glued to the previous word
+cat# no space before the hash
+
+# BF004 unbalanced bracket
+[uid=0 badline
+
+# BF009 unclosed inline file (no closing brace)
+[+script] .script = {
+    display_msg hello
